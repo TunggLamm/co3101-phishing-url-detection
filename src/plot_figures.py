@@ -144,9 +144,9 @@ def plot_fig3_feature_ablation(metrics: dict, figures_dir: Path) -> Path:
 
     curves = [
         (abl_gb, "f1_orig", "GB — F1 (Gốc 42.8%)", C_GB, "o", "-", {1: (-18, 10), 2: (0, 10), 3: (0, 10)}),
-        (abl_lr, "f1_orig", "LR — F1 (Gốc 42.8%)", C_LR, "s", "-", {1: (18, 10), 2: (0, -9), 3: (0, 10)}),
-        (abl_gb, "f1_1pct", "GB — F1 (Thực tế 1%)", C_GB, "^", "--", {1: (0, -10), 2: (0, -13), 3: (0, -14)}),
-        (abl_lr, "f1_1pct", "LR — F1 (Thực tế 1%)", C_LR, "D", "--", {1: (0, -14), 2: (0, 7), 3: (0, -14)}),
+        (abl_lr, "f1_orig", "LR — F1 (Gốc 42.8%)", C_LR, "s", "-", {1: (18, 10), 2: (-26, -10), 3: (0, 10)}),
+        (abl_gb, "f1_1pct", "GB — F1 (Thực tế 1%)", C_GB, "^", "--", {1: (0, -10), 2: (0, -24), 3: (0, -20)}),
+        (abl_lr, "f1_1pct", "LR — F1 (Thực tế 1%)", C_LR, "D", "--", {1: (0, -14), 2: (28, 4), 3: (0, -18)}),
     ]
     for rows, field, label, col, mk, ls, offs in curves:
         y, hw = np.array([r[field][0] for r in rows]), np.array([r[field][1] for r in rows])

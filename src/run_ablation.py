@@ -27,7 +27,7 @@ from src.utils import adjust_positive_rate
 
 TEST_SIZE = 0.2
 RANDOM_STATE = 42
-SEEDS = RANDOM_STATE
+SEEDS = DEFAULT_SEEDS
 REALISTIC_POSITIVE_RATES = 0.01
 
 

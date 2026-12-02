@@ -1,4 +1,4 @@
-=== CO3101-C1 LOCKED EXPERIMENT RUN (2026-11-26 22:42:31) ===
+=== CO3101-C1 LOCKED EXPERIMENT RUN (2026-12-03 00:15:10) ===
 Loaded 235,795 rows x 56 columns.
 Columns (verified no timestamp): ['FILENAME', 'URL', 'URLLength', 'Domain', 'DomainLength', 'IsDomainIP', 'TLD', 'URLSimilarityIndex', 'CharContinuationRate', 'TLDLegitimateProb', 'URLCharProb', 'TLDLength', 'NoOfSubDomain', 'HasObfuscation', 'NoOfObfuscatedChar', 'ObfuscationRatio', 'NoOfLettersInURL', 'LetterRatioInURL', 'NoOfDegitsInURL', 'DegitRatioInURL', 'NoOfEqualsInURL', 'NoOfQMarkInURL', 'NoOfAmpersandInURL', 'NoOfOtherSpecialCharsInURL', 'SpacialCharRatioInURL', 'IsHTTPS', 'LineOfCode', 'LargestLineLength', 'HasTitle', 'Title', 'DomainTitleMatchScore', 'URLTitleMatchScore', 'HasFavicon', 'Robots', 'IsResponsive', 'NoOfURLRedirect', 'NoOfSelfRedirect', 'HasDescription', 'NoOfPopup', 'NoOfiFrame', 'HasExternalFormSubmit', 'HasSocialNet', 'HasSubmitButton', 'HasHiddenFields', 'HasPasswordField', 'Bank', 'Pay', 'Crypto', 'HasCopyrightInfo', 'NoOfImage', 'NoOfCSS', 'NoOfJS', 'NoOfSelfRef', 'NoOfEmptyRef', 'NoOfExternalRef', 'label']
 
@@ -122,26 +122,26 @@ IsDomainIP              Domain is an IP address (0/1)            0.0000 ± 0.000
 HasObfuscation             Contains obfuscation (0/1)            0.0000 ± 0.0000     0.00%
 NoOfEqualsInURL              Number of '=' characters            0.0000 ± 0.0000     0.00%
 
-================ FEATURE ABLATION: LOGISTIC REGRESSION (eTLD+1 SPLIT, seed=42) ================
-                             Stage  Cols Acc (Orig) F1 (Orig 42.8%) ΔF1 (Orig) PR-AUC (Orig) Prec (1% Pos) F1 (1% Pos) ΔF1 (1% Pos) PR-AUC (1% Pos)
-         1. Full Numeric (50 cols)    50     0.9999          0.9999    +0.0000        1.0000        1.0000      0.9999      +0.0000          1.0000
-     2. No Label Leakage (46 cols)    46     0.9969          0.9964    -0.0035        0.9999        0.8076      0.8919      -0.1079          0.9974
-3. All Lexical / No HTML (18 cols)    18     0.9786          0.9745    -0.0254        0.9957        0.7537      0.8422      -0.1577          0.9610
-         4. Core Lexical (10 cols)    10     0.8593          0.8115    -0.1884        0.9103        0.2059      0.3191      -0.6808          0.6403
+================ FEATURE ABLATION: LOGISTIC REGRESSION (eTLD+1 SPLIT, K=5 seeds, Mean ± 95% CI) ================
+                             Stage  Cols      Acc (Orig) F1 (Orig 42.8%)       ΔF1 (Orig)   PR-AUC (Orig)   Prec (1% Pos)     F1 (1% Pos)     ΔF1 (1% Pos) PR-AUC (1% Pos)
+         1. Full Numeric (50 cols)    50 0.9999 ± 0.0001 0.9999 ± 0.0001 +0.0000 ± 0.0000 1.0000 ± 0.0000 1.0000 ± 0.0000 0.9999 ± 0.0001 +0.0000 ± 0.0000 1.0000 ± 0.0000
+     2. No Label Leakage (46 cols)    46 0.9973 ± 0.0002 0.9968 ± 0.0003 -0.0031 ± 0.0003 0.9999 ± 0.0000 0.8119 ± 0.0127 0.8948 ± 0.0077 -0.1050 ± 0.0077 0.9980 ± 0.0004
+3. All Lexical / No HTML (18 cols)    18 0.9831 ± 0.0040 0.9799 ± 0.0049 -0.0199 ± 0.0049 0.9968 ± 0.0011 0.8088 ± 0.0596 0.8790 ± 0.0383 -0.1209 ± 0.0382 0.9698 ± 0.0089
+         4. Core Lexical (10 cols)    10 0.8592 ± 0.0085 0.8119 ± 0.0159 -0.1880 ± 0.0159 0.9116 ± 0.0068 0.1971 ± 0.0185 0.3082 ± 0.0212 -0.6917 ± 0.0212 0.6492 ± 0.0224
 
-================ FEATURE ABLATION: GRADIENT BOOSTING (eTLD+1 SPLIT, seed=42) ================
-                             Stage  Cols Acc (Orig) F1 (Orig 42.8%) ΔF1 (Orig) PR-AUC (Orig) Prec (1% Pos) F1 (1% Pos) ΔF1 (1% Pos) PR-AUC (1% Pos)
-         1. Full Numeric (50 cols)    50     1.0000          1.0000    +0.0000        0.9999        1.0000      1.0000      +0.0000          0.9999
-     2. No Label Leakage (46 cols)    46     0.9991          0.9990    -0.0010        1.0000        0.9553      0.9764      -0.0235          0.9996
-3. All Lexical / No HTML (18 cols)    18     0.9921          0.9907    -0.0092        0.9981        0.6210      0.7631      -0.2368          0.9660
-         4. Core Lexical (10 cols)    10     0.9930          0.9918    -0.0082        0.9980        0.6527      0.7869      -0.2130          0.9645
+================ FEATURE ABLATION: GRADIENT BOOSTING (eTLD+1 SPLIT, K=5 seeds, Mean ± 95% CI) ================
+                             Stage  Cols      Acc (Orig) F1 (Orig 42.8%)       ΔF1 (Orig)   PR-AUC (Orig)   Prec (1% Pos)     F1 (1% Pos)     ΔF1 (1% Pos) PR-AUC (1% Pos)
+         1. Full Numeric (50 cols)    50 1.0000 ± 0.0000 1.0000 ± 0.0000 +0.0000 ± 0.0000 1.0000 ± 0.0000 1.0000 ± 0.0000 1.0000 ± 0.0000 +0.0000 ± 0.0000 1.0000 ± 0.0001
+     2. No Label Leakage (46 cols)    46 0.9990 ± 0.0003 0.9988 ± 0.0004 -0.0012 ± 0.0004 0.9999 ± 0.0002 0.9573 ± 0.0091 0.9773 ± 0.0047 -0.0226 ± 0.0047 0.9957 ± 0.0108
+3. All Lexical / No HTML (18 cols)    18 0.9925 ± 0.0007 0.9912 ± 0.0009 -0.0088 ± 0.0008 0.9981 ± 0.0001 0.6699 ± 0.0510 0.7982 ± 0.0359 -0.2018 ± 0.0359 0.9656 ± 0.0065
+         4. Core Lexical (10 cols)    10 0.9930 ± 0.0008 0.9918 ± 0.0009 -0.0082 ± 0.0009 0.9981 ± 0.0002 0.6632 ± 0.0326 0.7942 ± 0.0232 -0.2058 ± 0.0232 0.9637 ± 0.0059
 
-================ SINGLE-FEATURE LEAKAGE AUDIT (1 COLUMN ONLY, seed=42) ================
-Single Leaked Feature Accuracy Precision Recall F1-score PR-AUC
-              IsHTTPS   0.7624    1.0000 0.4445   0.6154 0.6821
-   URLSimilarityIndex   0.9964    1.0000 0.9915   0.9957 0.9955
-    TLDLegitimateProb   0.5723    0.0000 0.0000   0.0000 0.5322
-          URLCharProb   0.7095    0.7286 0.5113   0.6009 0.7153
+================ SINGLE-FEATURE LEAKAGE AUDIT (1 COLUMN ONLY, K=5 seeds, Mean ± 95% CI) ================
+Single Leaked Feature        Accuracy       Precision          Recall        F1-score          PR-AUC
+              IsHTTPS 0.7842 ± 0.0245 1.0000 ± 0.0000 0.4960 ± 0.0551 0.6622 ± 0.0492 0.7118 ± 0.0306
+   URLSimilarityIndex 0.9963 ± 0.0003 1.0000 ± 0.0000 0.9914 ± 0.0006 0.9957 ± 0.0003 0.9955 ± 0.0003
+    TLDLegitimateProb 0.5719 ± 0.0029 0.0000 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000 0.5883 ± 0.0732
+          URLCharProb 0.7282 ± 0.0158 0.7404 ± 0.0111 0.5617 ± 0.0415 0.6385 ± 0.0308 0.7499 ± 0.0264
 
 ================ 1. ERROR COUNTS SUMMARY (eTLD+1 TEST SET) ================
                          Model    TN  FP   FN    TP FPR (%) FNR (%)
